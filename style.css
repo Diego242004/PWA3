@@ -1,0 +1,546 @@
+:root {
+    /* Palette */
+    --primary: #6200EA;
+    --primary-hover: #5000C2;
+    --secondary: #00BFA5;
+    --bg-color: #F4F7F6;
+    --surface-color: #FFFFFF;
+    --text-color: #2D3436;
+    --text-muted: #636E72;
+    --border-color: #E0E0E0;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 35px rgba(98, 0, 234, 0.15);
+
+    /* Fonts */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body.dark {
+    --bg-color: #121212;
+    --surface-color: #1E1E1E;
+    --text-color: #E0E0E0;
+    --text-muted: #A0A0A0;
+    --border-color: #333333;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --primary: #BB86FC;
+    --primary-hover: #9965f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+}
+
+/* --- Header --- */
+header {
+    background: linear-gradient(135deg, var(--primary), #7C4DFF);
+    color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#toggle-dark {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+#toggle-dark:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Navigation --- */
+nav {
+    background: var(--surface-color);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 60px;
+    /* Adjust based on header height */
+    z-index: 90;
+}
+
+nav button {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button:hover {
+    background: rgba(98, 0, 234, 0.05);
+    color: var(--primary);
+}
+
+nav button.active,
+/* Assuming you might add this class in JS later, or just style hover */
+nav button:focus {
+    /* We don't have an 'active' class on buttons in JS yet, but let's style it for future or focus */
+    outline: none;
+}
+
+/* To simulate active state based on section visibility, we rely on JS adding classes to sections. 
+   But for buttons, we can just style the one that was clicked if we added a class. 
+   For now, let's just keep the hover/focus nice. 
+*/
+
+/* --- Main Content --- */
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    min-height: 80vh;
+}
+
+section {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    margin-top: 2rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin: 2rem 0;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- Forms & Inputs --- */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: var(--surface-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(98, 0, 234, 0.1);
+}
+
+/* --- Buttons --- */
+button.action-btn,
+/* Add this class to buttons if needed, or target generic */
+#check-practice,
+#next-practice,
+#submit-quiz {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(98, 0, 234, 0.3);
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(98, 0, 234, 0.4);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* --- Utility --- */
+.highlight {
+    background: rgba(0, 191, 165, 0.15);
+    color: var(--secondary);
+    /* Teal text */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+body.dark .highlight {
+    background: rgba(0, 191, 165, 0.2);
+    color: #64FFDA;
+}
+
+/* --- Quiz Specific --- */
+#quiz .card {
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+#quiz-timer {
+    background: #FFEBEE;
+    color: #D32F2F;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+body.dark #quiz-timer {
+    background: #3E2723;
+    color: #FF8A80;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 4rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 10px;
+    }
+
+    nav button {
+        flex-shrink: 0;
+    }
+
+    .header-content {
+        flex-direction: row;
+    }
+}
+
+nav button.active,
+/* Assuming you might add this class in JS later, or just style hover */
+nav button:focus {
+    /* We don't have an 'active' class on buttons in JS yet, but let's style it for future or focus */
+    outline: none;
+}
+
+/* To simulate active state based on section visibility, we rely on JS adding classes to sections. 
+   But for buttons, we can just style the one that was clicked if we added a class. 
+   For now, let's just keep the hover/focus nice. 
+*/
+
+/* --- Main Content --- */
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    min-height: 80vh;
+}
+
+section {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 10px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-family: var(--font-heading);
+    color: var(--text-color);
+    margin-top: 2rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+/* --- Cards --- */
+.card {
+    background: var(--surface-color);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin: 2rem 0;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- Forms & Inputs --- */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    background: var(--surface-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(98, 0, 234, 0.1);
+}
+
+/* --- Buttons --- */
+button.action-btn,
+/* Add this class to buttons if needed, or target generic */
+#check-practice,
+#next-practice,
+#submit-quiz {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(98, 0, 234, 0.3);
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(98, 0, 234, 0.4);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* --- Utility --- */
+.highlight {
+    background: rgba(0, 191, 165, 0.15);
+    color: var(--secondary);
+    /* Teal text */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+body.dark .highlight {
+    background: rgba(0, 191, 165, 0.2);
+    color: #64FFDA;
+}
+
+/* --- Quiz Specific --- */
+#quiz .card {
+    padding: 1.5rem;
+    margin: 1rem 0;
+}
+
+#quiz-timer {
+    background: #FFEBEE;
+    color: #D32F2F;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+body.dark #quiz-timer {
+    background: #3E2723;
+    color: #FF8A80;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 4rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 10px;
+    }
+
+    nav button {
+        flex-shrink: 0;
+    }
+
+    .header-content {
+        flex-direction: row;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+}
+
+/* --- Quiz Feedback --- */
+input.correct {
+    border-color: var(--secondary) !important;
+    background-color: rgba(0, 191, 165, 0.1) !important;
+    color: var(--text-color) !important;
+}
+
+input.incorrect {
+    border-color: #D32F2F !important;
+    background-color: rgba(211, 47, 47, 0.1) !important;
+    color: var(--text-color) !important;
+}
+
+.feedback-msg {
+    color: #D32F2F;
+    font-size: 0.9rem;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+body.dark .feedback-msg {
+    color: #FF8A80;
+}

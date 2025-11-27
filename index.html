@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA - Potencias y Raíz Cuadrada</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css?v=6">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Splash -->
+    <style>
+        #splash {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6200EA, #00BFA5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            animation: fadeOut 1.5s ease-in-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fadeOut {
+            100% {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        #splash img {
+            width: 120px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="splash">
+        <img src="icon-192.png" alt="logo">
+        <h1>Potencias & Raíces</h1>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1><i class="fa-solid fa-square-root-variable"></i> Potencias y Raíz</h1>
+            <button id="toggle-dark" aria-label="Modo Oscuro"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </header>
+
+    <nav>
+        <button data-section="conceptos"><i class="fa-solid fa-book-open"></i> Conceptos</button>
+        <button data-section="practica"><i class="fa-solid fa-pen-to-square"></i> Práctica</button>
+        <button data-section="evaluacion"><i class="fa-solid fa-clipboard-check"></i> Evaluación</button>
+    </nav>
+
+    <main>
+
+        <section id="conceptos" class="active">
+            <h2>Ecuaciones de Segundo Grado o Cuadráticas</h2>
+            <h3>Características y forma</h3>
+
+            <p>Hasta este momento hemos resuelto constantes ecuaciones de primer grado con una variable. Ahora se van a
+                considerar otro tipo de ecuaciones polinomiales.</p>
+
+            <p>Una <span class="highlight">ecuación cuadrática</span> con una incógnita es la <span
+                    class="highlight">ecuación</span> que después de haber efectuado las operaciones indicadas,
+                eliminados los términos semejantes y pasado al lado izquierdo los términos, el mayor exponente de la
+                incógnita es dos.</p>
+
+            <p>Una <span class="highlight">ecuación cuadrática</span> tiene una forma general de escribirla, es decir,
+                una expresión representativa con los términos y elementos que requiere este tipo de <span
+                    class="highlight">ecuación</span>, de modo que la expresión:</p>
+
+            <div class="card" style="border-left: 5px solid #6200EA;">
+                <p style="font-size: 1.4em; text-align: center; margin: 10px 0;"><b>ax² + bx + c = 0</b></p>
+                <p>representa la forma general de una <span class="highlight">ecuación cuadrática</span>, donde:</p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li><b>ax²</b>: es el término cuadrático (por tener exponente 2)</li>
+                    <li><b>bx</b>: es el término lineal (exponente 1)</li>
+                    <li><b>c</b>: es el término independiente (no tiene la incógnita)</li>
+                </ul>
+                <p style="text-align: center; margin-top: 10px;"><b>a, b</b> y <b>c</b> son números reales y constantes,
+                    donde <b>a ≠ 0</b>.</p>
+            </div>
+
+            <p>Significa que a, b y c son los coeficientes numéricos de los términos ax², bx y c, respectivamente. Si
+                una <span class="highlight">ecuación cuadrática</span> tiene los tres tipos de términos antes
+                mencionados y sólo tres, entonces representan la <b>forma estándar</b>, por ejemplo la <span
+                    class="highlight">ecuación</span>:</p>
+
+            <div class="card">
+                <p style="font-size: 1.2em; text-align: center;"><b>3x² − 7x + 5 = 0</b></p>
+            </div>
+
+            <p>Muchos problemas que aparecen en textos del periodo babilónico antiguo demuestran que la resolución de la
+                <span class="highlight">ecuación cuadrática</span> completa no ofrecía ninguna dificultad importante
+                para los babilónicos.
+            </p>
+        </section>
+
+        <section id="practica">
+            <h2>Ejercicio Rápido</h2>
+            <p id="practice-question"></p>
+            <input type="number" id="practice-answer">
+            <button id="check-practice">Verificar</button>
+            <p id="practice-feedback"></p>
+            <button id="next-practice" style="display:none; background-color: #00BFA5; margin-top: 10px;">Siguiente
+                Pregunta</button>
+        </section>
+
+        <section id="evaluacion">
+            <h2>Cuestionario Aleatorio</h2>
+            <div id="quiz-timer" style="font-size: 1.2em; font-weight: bold; color: #d32f2f; margin-bottom: 10px;">
+                Tiempo: 05:00</div>
+            <div id="quiz"></div>
+            <button id="submit-quiz">Enviar</button>
+            <p id="quiz-feedback"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Libro Matemáticas 6, para sexto curso de Educación Primaria. Obra colectiva del Departamento de Primaria de
+            Santillana Educación S. L. Dirección: José Tomás Henao. Texto: José A. Almodóvar y Magdalena Rodríguez.
+            Ilustración: Esther Gómez y José M.ª Valera.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>
